@@ -5,7 +5,7 @@ export default async function AdminInstructorRequestsPage() {
   const supabase = await createClient();
   const { data: requests } = await supabase
     .from("instructor_requests")
-    .select("id, status, created_at, profiles(display_name)")
+    .select("id, status, created_at, profiles!user_id(display_name)")
     .eq("status", "pending")
     .order("created_at", { ascending: true });
 
